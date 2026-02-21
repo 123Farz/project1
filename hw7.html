@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Divya and async/await</title>
+</head>
+<body>
+  <h1>Divya Learns async/await</h1>
+
+  <p>
+    Divya is confused. She thinks the computer might print the answer
+    before the calculation is actually finished. We will show her how
+    async and await fix this.
+  </p>
+
+  <button id="startBtn">Help Divya</button>
+
+  <h3>Output:</h3>
+  <pre id="output"></pre>
+
+  <script>
+    // This function is slow on purpose.
+    // It waits 1 second, then adds the numbers.
+    function slowAdd(a, b) {
+      return new Promise((resolve) => {
+        setTimeout(() => {
+          const result = a + b;
+          resolve(result);
+        }, 1000); // 1 second
+      });
+    }
+
+    // This is Divya's activity.
+    // We use async and await so we wait for the answer.
+    async function divyasActivity() {
+      const out = document.getElementById("output");
+      out.textContent = "Divya starts the calculation...\n";
+
+      // Wait for slowAdd to finish.
+      const result = await slowAdd(3, 4);
+
+      // This only runs after the result is ready.
+      out.textContent += "Now Divya prints the result: " + result + "\n";
+    }
+
+    // When the button is clicked, run Divya's activity.
+    document.getElementById("startBtn")
+      .addEventListener("click", divyasActivity);
+  </script>
+</body>
+</html>
